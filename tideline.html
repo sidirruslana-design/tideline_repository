@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tideline landing page</title>
+<meta name="claude:search" content="Concept landing page for an AI social media scheduler called Tideline, in a warm-paper monochrome style. A phone mock-up plans a week of posts, a chaptered product demo plays like a video, dashboard cards show reach, funnel, audience and best times, followed by steps, sample posts, pricing, FAQ and a dark closing call to action. Similar to SaaS landing pages on Behance and Dribbble.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, premium product launch, following the user's Behance reference
+   IDEA warm paper around a strict monochrome product: deep ink, soft greys, one white sheet framed by hairlines
+   PICTURE a large phone that plans a week of posts live, then a chaptered desktop demo with floating proof badges
+   COLOUR paper #f3efe8 outside, white sheet, ink #181d27, charcoal #252837, slate #717680, line #e9eaeb, warm grey #a39a8c for second lines
+   TYPE Space Grotesk 600/700 tight for headlines and numbers, Inter for text
+   LAYOUT split hero, pitch left and phone right; centred section heads with a dark label chip; phones stack pitch, phone, buttons */
+:root{color-scheme:light;--paper:#f3efe8;--bg:#ffffff;--soft:#fafafa;--mist:#f2f3f5;--line:#e9eaeb;--ink:#181d27;--char:#252837;--slate:#717680;--graph:#5c5c5c;--warm:#a39a8c;--fd:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fd);font-weight:700;line-height:1.05;letter-spacing:-.035em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.6vw,72px)}
+h2{font-size:clamp(32px,4.2vw,52px)}
+h3{font-size:19px;letter-spacing:-.02em;line-height:1.2;font-weight:600}
+h2 em,h1 em{font-style:normal;color:var(--warm)}
+h2 em{display:block}
+p{margin:0}
+.frame{max-width:1280px;margin:0 auto;background:var(--bg);border-inline:1px solid var(--line)}
+.band{padding:clamp(56px,8vw,104px) clamp(16px,5vw,72px);border-top:1px solid var(--line)}
+.mut{color:var(--slate)}
+.lab{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;background:var(--ink);color:#fff;font:600 11px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;margin-bottom:18px}
+.lab::before{content:"";width:5px;height:5px;border-radius:50%;background:#fff}
+.sh{text-align:center;max-width:720px;margin:0 auto 44px}
+.sh p{margin-top:16px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px #181d270d;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.dk{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 6px 16px #181d2733,inset 0 1px 0 #ffffff26}
+.btn svg{width:16px;height:16px}
+button:focus-visible,.btn:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px #181d270a}
+.net{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--ink);color:#fff;font:700 .7em Inter,sans-serif;flex:none}
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.navi{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:12px clamp(16px,5vw,72px)}
+.logo{display:flex;align-items:center;gap:9px;font:700 21px var(--fd);letter-spacing:-.03em;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.nav nav{display:flex;gap:26px;margin:0 auto;font-size:14px}
+.nav nav a{text-decoration:none;color:var(--slate)}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 16px;font-size:14px;border-radius:10px}
+.nav .btns{display:flex;gap:8px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center;padding:clamp(40px,6vw,80px) clamp(16px,5vw,72px) clamp(40px,5vw,64px)}
+.tile{display:inline-grid;place-items:center;width:.95em;height:.95em;border-radius:.2em;background:var(--ink);vertical-align:-.1em;transform:rotate(-6deg);margin:0 .06em;box-shadow:0 .1em .2em #181d2740}
+.tile svg{width:.55em;height:.55em;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round}
+.tick{display:inline-block;height:1.05em;overflow:hidden;vertical-align:bottom}
+.tick ul{margin:0;padding:0;list-style:none;animation:tick 13s infinite cubic-bezier(.7,0,.2,1)}
+.tick li{height:1.05em;line-height:1.05em}
+@keyframes tick{0%,13%{transform:translateY(0)}16.6%,29.6%{transform:translateY(-1.05em)}33.3%,46.3%{transform:translateY(-2.1em)}50%,63%{transform:translateY(-3.15em)}66.6%,79.6%{transform:translateY(-4.2em)}83.3%,96.3%{transform:translateY(-5.25em)}100%{transform:translateY(-6.3em)}}
+.hero .lead{font-size:17px;color:var(--slate);max-width:30em;margin-top:22px}
+.ctas{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.ctas .or{font-size:14px;color:var(--slate)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line);max-width:460px}
+.stats svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.stats strong{display:block;font:700 30px var(--fd);letter-spacing:-.03em;margin-top:10px;white-space:nowrap}
+.stats span{font-size:13px;color:var(--slate)}
+.stage1{position:relative;border-radius:22px;min-height:560px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle,#181d2722 1px,transparent 1.3px) 0 0/14px 14px,var(--soft);border:1px solid var(--line)}
+.stage1::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,transparent 40%,var(--soft) 100%);pointer-events:none}
+.phone{position:relative;z-index:1;width:290px;height:560px;margin-bottom:-90px;border-radius:46px;background:#111;padding:10px;box-shadow:0 30px 60px #181d2740,inset 0 0 0 2px #3a3d46;transform:rotate(-4deg)}
+.scr{height:100%;border-radius:37px;background:#fff;overflow:hidden;display:flex;flex-direction:column;padding:14px 16px;position:relative}
+.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:26px;border-radius:99px;background:#111}
+.sbar{display:flex;justify-content:space-between;font:600 12px Inter,sans-serif;padding:0 8px}
+.scr h4{font:700 21px/1.15 var(--fd);letter-spacing:-.03em;text-align:center;margin:30px 0 4px}
+.scr .upd{text-align:center;font-size:11px;color:var(--slate)}
+.orb{width:34px;height:34px;border-radius:50%;background:var(--ink);margin:16px auto 12px;display:grid;place-items:center;position:relative}
+.orb::after{content:"";width:10px;height:10px;border-radius:50%;background:#fff}
+.orb.go{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px #181d2714}}
+.ph{display:grid;gap:7px}
+.ph>*{transition:opacity .4s,transform .4s}
+.ph .hid{opacity:0;transform:translateY(8px)}
+.bub{justify-self:end;max-width:85%;padding:8px 11px;border-radius:14px 14px 4px 14px;background:var(--ink);color:#fff;font-size:12.5px}
+.row{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:12px;font-size:12px;box-shadow:0 1px 2px #181d270a;background:#fff}
+.row b{font-weight:600;white-space:nowrap}
+.row span:nth-of-type(2){flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--graph)}
+.done{justify-self:center;padding:7px 12px;border-radius:99px;background:var(--mist);font-size:12px;font-weight:600;display:flex;gap:6px;align-items:center}
+.done::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.ask{margin-top:auto;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:99px;background:var(--mist);font-size:12px;color:var(--slate)}
+.ask i{margin-left:auto;width:26px;height:26px;border-radius:50%;background:var(--ink);display:block}
+.chip{position:absolute;z-index:2;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 24px #181d2714;font-size:13px;animation:bob 6s ease-in-out infinite}
+.chip b{display:block;font:700 20px var(--fd);letter-spacing:-.02em}
+@keyframes bob{50%{transform:translateY(-8px)}}
+/* marquee */
+.mq{overflow:hidden;border-top:1px solid var(--line);padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq .tr{display:flex;gap:36px;width:max-content;animation:mq 50s linear infinite}
+.mq span.it{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--graph);white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:18px;max-width:900px;margin:0 auto;background:var(--bg)}
+.facts div{padding:22px;text-align:center;border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0}
+.facts strong{display:block;font:700 clamp(26px,3vw,36px) var(--fd);letter-spacing:-.03em;white-space:nowrap}
+.facts span{font-size:13px;color:var(--slate)}
+/* dashboard cards */
+.dash{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.dc{padding:22px;display:flex;flex-direction:column;gap:6px}
+.dc p{font-size:14px;color:var(--slate)}
+.s2{grid-column:span 2}.s3{grid-column:span 3}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--slate);margin-top:10px}
+.lg span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+.fig{position:relative;height:190px;margin-top:12px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.funnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;height:200px;margin-top:14px}
+.funnel div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-size:12px;color:var(--slate);gap:8px;text-align:center}
+.funnel i{display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;border-radius:12px 12px 6px 6px;background:var(--line);color:var(--ink);font:700 15px var(--fd);font-style:normal;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.funnel div:first-child i{background:var(--ink);color:#fff}
+.funnel div:nth-child(2) i{background:#c9cbd0}
+.donut{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;margin-top:10px}
+.donut svg{width:150px;height:150px;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:22;transition:stroke-dasharray 1.2s}
+.dl{display:grid;gap:8px;font-size:13px}
+.dl div{display:flex;justify-content:space-between;gap:8px}
+.dl b{font-variant-numeric:tabular-nums}
+.prog{display:grid;gap:10px;margin-top:12px}
+.prog div{position:relative;height:40px;border-radius:8px;background:var(--mist);overflow:hidden}
+.prog i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);border-radius:8px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.prog span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#fff;font:600 13px Inter,sans-serif;mix-blend-mode:difference;white-space:nowrap}
+.heat{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}
+.heat i{aspect-ratio:1.5;border-radius:5px;border:1px solid var(--line)}
+.heat i.h2{background:#c9cbd0;border-color:#c9cbd0}.heat i.h3{background:var(--ink);border-color:var(--ink)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;font-size:11px;color:var(--slate);text-align:center;margin-top:6px}
+/* demo */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;max-width:560px;margin:-12px auto 40px}
+.trio div{padding:14px;text-align:center;border-left:1px solid var(--line)}.trio div:first-child{border-left:0}
+.trio strong{display:block;font:700 26px var(--fd);letter-spacing:-.03em}
+.trio span{font-size:12px;color:var(--slate)}
+.demo{position:relative;max-width:1040px;margin:0 auto}
+.win{border-radius:18px;border:1px solid var(--line);background:var(--bg);box-shadow:0 30px 70px #181d271f;overflow:hidden}
+.wbar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--soft)}
+.wbar i{width:10px;height:10px;border-radius:50%;background:#d7d8db;display:block}
+.wbar span{margin:0 auto;font-size:12px;color:var(--slate);background:var(--mist);padding:3px 40px;border-radius:7px}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:var(--bg)}
+.stage>*{font-size:clamp(10.5px,1.35cqw,15px)}
+.side{position:absolute;left:0;top:0;bottom:0;width:17%;border-right:1px solid var(--line);background:var(--soft);padding:1.2em 1em;display:flex;flex-direction:column;gap:.5em}
+.side b{font:700 1.1em var(--fd);margin-bottom:.8em;display:flex;gap:.5em;align-items:center}
+.side b::before{content:"";width:1.4em;height:1.4em;border-radius:.4em;background:var(--ink)}
+.side span{padding:.45em .7em;border-radius:.6em;color:var(--graph)}
+.side span.on{background:var(--ink);color:#fff}
+.topb{position:absolute;left:17%;right:0;top:0;height:10%;display:flex;align-items:center;gap:.8em;padding:0 2.5%;border-bottom:1px solid var(--line)}
+.topb b{font-weight:600}
+.topb .seg{display:flex;gap:.3em;margin-left:1em}
+.topb .seg span{padding:.25em .7em;border-radius:99px;color:var(--slate)}
+.topb .seg span.on{background:var(--ink);color:#fff}
+.topb .gbt{margin-left:auto;padding:.4em .9em;border-radius:.6em;background:var(--ink);color:#fff;font-weight:600}
+.L{position:absolute;opacity:0;transform:translateY(12px);transition:opacity .45s,transform .45s;pointer-events:none}
+[data-s="0"] .comp,[data-s="1"] .comp,[data-s="0"] .prev,[data-s="1"] .prev,[data-s="2"] .cal,[data-s="3"] .cal,[data-s="3"] .pub,[data-s="4"] .ana{opacity:1;transform:none}
+[data-s="3"] .cal{opacity:.25}
+.comp{left:20%;top:15%;width:33%;height:72%;display:flex;flex-direction:column;gap:.8em}
+.lbl{font-weight:600;font-size:.85em;color:var(--slate);display:flex;align-items:center;gap:.6em;text-transform:uppercase;letter-spacing:.04em}
+.prompt{border:1px solid var(--line);border-radius:.9em;padding:1em;flex:1;background:var(--soft);line-height:1.5}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--ink);vertical-align:-.2em;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cnt{display:flex;justify-content:space-between;color:var(--slate);font-size:.85em}
+.gen{padding:.75em;border-radius:.7em;background:var(--ink);color:#fff;font-weight:600;text-align:center;transition:transform .2s}
+.gen.on{transform:scale(.95)}
+.prev{left:56%;top:15%;width:40%;height:72%;display:flex;flex-direction:column;gap:.7em}
+.tabs{display:flex;gap:.4em}
+.tabs span{display:flex;align-items:center;gap:.4em;padding:.3em .8em .3em .3em;border-radius:99px;border:1px solid var(--line);color:var(--slate);transition:.3s}
+.tabs span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs span.on .net{background:#fff;color:var(--ink)}
+.pc{flex:1;border:1px solid var(--line);border-radius:.9em;overflow:hidden;display:flex;flex-direction:column}
+.pch{display:flex;align-items:center;gap:.6em;padding:.7em .9em;font-weight:600}
+.pch i{width:1.7em;height:1.7em;border-radius:50%;background:var(--ink);display:block}
+.art{flex:1;min-height:3em;background:radial-gradient(ellipse 13% 28% at 50% 64%,#181d27 0 70%,transparent 72%),linear-gradient(90deg,transparent 42%,#ffffffcc 42.5% 57.5%,transparent 58%),linear-gradient(160deg,#d9d6cf,#a39a8c 60%,#6f685d)}
+.pt{padding:.8em .9em 1em;line-height:1.5;min-height:5.4em}
+.sk{display:grid;gap:.5em;padding:.8em .9em 1em}
+.sk i{height:.7em;border-radius:99px;background:var(--mist);display:block}
+.prev .art,.prev .pt{display:none}
+.prev.full .art,.prev.full .pt{display:block}
+.prev.full .sk{display:none}
+.cal{left:20%;top:14%;width:77%;height:74%;display:flex;flex-direction:column;gap:.7em}
+.wk{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.45em}
+.dy{border:1px solid var(--line);border-radius:.7em;padding:.5em;display:flex;flex-direction:column;gap:.4em;background:var(--soft)}
+.dy b{font-weight:600;color:var(--slate);font-size:.85em}
+.ev{padding:.35em .5em;border-radius:.45em;background:var(--mist);border:1px solid var(--line);font-size:.8em;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot{border:1.5px dashed #c9cbd0;border-radius:.45em;height:2.1em}
+.slot.done{border:0;background:var(--ink);color:#fff;font-size:.8em;font-weight:600;padding:.35em .5em;height:auto}
+.slot:not(.done) span{display:none}
+.fly{position:absolute;left:0;top:0;z-index:5;transform-origin:0 0;border-radius:.5em;background:var(--ink);color:#fff;font-weight:600;padding:.35em .5em;font-size:.8em;box-shadow:0 1em 2em #181d2740;opacity:0;white-space:nowrap;overflow:hidden;pointer-events:none}
+.pub{left:36%;top:16%;width:42%;padding:1.3em;border-radius:1.1em;background:var(--bg);border:1px solid var(--line);box-shadow:0 2em 4em #181d2722;display:grid;gap:.7em}
+.chn{display:flex;align-items:center;gap:.7em}
+.chn span:nth-child(2){flex:1}
+.ok{width:1.5em;height:1.5em;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:transparent;font-size:.8em;transition:.25s}
+.ok.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.toast{padding:.7em .9em;border-radius:.7em;background:var(--mist);font-weight:600;opacity:0;transition:.3s}
+.toast.on{opacity:1}
+.ana{left:20%;top:15%;width:77%;height:72%;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.4em}
+.ana>div{display:flex;flex-direction:column}
+.big{font:700 3.4em var(--fd);letter-spacing:-.04em;line-height:1}
+.up{font-weight:600;color:var(--graph)}
+.chart{position:relative;flex:1;margin-top:.8em}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.hb{display:grid;gap:.7em;margin-top:.8em}
+.hr{display:grid;grid-template-columns:6em minmax(0,1fr) 3em;gap:.6em;align-items:center}
+.hr i{height:.8em;border-radius:99px;display:block;width:0;background:var(--ink)}
+.hr b{text-align:right;font-variant-numeric:tabular-nums}
+.cap{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);padding:.45em 1em;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;white-space:nowrap;z-index:6}
+.ctrl{display:flex;align-items:center;gap:10px;padding:14px 4px 0;max-width:1040px;margin:0 auto}
+.pp{width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.pp svg{width:15px;height:15px;fill:currentColor}
+.chap{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.chap button{background:none;border:0;padding:4px 0;text-align:left;color:var(--slate);font:500 13px Inter,sans-serif;cursor:pointer;min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.chap button.on{color:var(--ink)}
+.chap i{display:block;height:3px;border-radius:99px;background:var(--line);overflow:hidden}
+.chap i u{display:block;height:100%;width:0;background:var(--ink)}
+.tm{font-size:13px;color:var(--slate);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fb{position:absolute;z-index:3;padding:9px 13px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 12px 28px #181d271a;font-size:12.5px;font-weight:500;display:none;align-items:center;gap:8px;animation:bob 7s ease-in-out infinite}
+.fb::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+@media(min-width:1180px){.fb{display:flex}.fb.sc{display:block}}
+.fb.sc{min-width:170px}.fb.sc::before{display:none}
+.fb.sc b{font:700 20px var(--fd);letter-spacing:-.02em}
+.meter{height:5px;border-radius:99px;background:var(--line);margin-top:6px;overflow:hidden}.meter i{display:block;height:100%;width:86%;background:var(--ink)}
+@container (max-width:560px){.side{display:none}.topb{left:0}.topb .seg{display:none}.comp{left:4%;top:13%;width:92%;height:36%}.comp .cnt{display:none}.prev{left:4%;top:52%;width:92%;height:44%}.cal{left:4%;width:92%}.ev,.slot.done{font-size:0;height:.5em;padding:0}.pub{left:6%;width:88%}.ana{left:4%;width:92%;grid-template-columns:minmax(0,1fr)}.ana .hb{display:none}.cap{top:1.8%;bottom:auto;left:auto;right:3%;transform:none}.topb .gbt{display:none}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{padding:22px;display:flex;flex-direction:column;gap:8px}
+.num{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 13px var(--fd);margin-bottom:8px}
+.mini{margin-top:auto;padding-top:14px}
+.mini .box{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--soft);font-size:13px;display:grid;gap:8px}
+.mini .box small{font-size:11px;color:var(--slate);text-transform:uppercase;letter-spacing:.05em}
+.bars i{display:block;height:7px;border-radius:99px;background:var(--line);margin-top:6px}
+.ready{margin-top:14px;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* samples */
+.hero2{background:var(--ink);color:#fff;border-radius:20px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;margin-bottom:14px}
+.hero2 q{display:block;font:500 clamp(19px,2vw,24px)/1.35 var(--fd);letter-spacing:-.02em;quotes:none}
+.hero2 .who{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:14px;color:#b9bcc4}
+.hero2 .who i{width:34px;height:34px;border-radius:50%;background:#3a3f4c;display:block}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qs div{border:1px solid #333847;border-radius:14px;padding:14px;background:#1f2430}
+.qs strong{display:block;font:700 26px var(--fd);letter-spacing:-.03em}
+.qs span{font-size:12px;color:#9ea2ad}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sp{padding:18px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.sp header{display:flex;align-items:center;gap:10px}
+.sp header div{flex:1;line-height:1.25}
+.sp header small{display:block;color:var(--slate);font-size:12px}
+.sp footer{display:flex;justify-content:space-between;font-size:12px;color:var(--slate);margin-top:auto;padding-top:8px;border-top:1px solid var(--line)}
+/* pricing */
+.tog{display:inline-flex;padding:4px;border-radius:99px;border:1px solid var(--line);background:var(--soft);margin-top:20px;gap:2px}
+.tog button{min-height:38px;padding:0 16px;border-radius:99px;border:0;background:none;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
+.tog button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tog em{font-style:normal;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--line);color:var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:center;max-width:1000px;margin:0 auto}
+.plan{padding:26px;display:flex;flex-direction:column;gap:14px;position:relative}
+.plan.hot{background:var(--ink);color:#fff;border-color:var(--ink);padding-block:40px;box-shadow:0 30px 60px #181d2740}
+.plan .tier{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+.plan.hot .tier,.plan.hot .mut{color:#a8acb6}
+.price{font:700 44px/1 var(--fd);letter-spacing:-.04em;white-space:nowrap}
+.price small{font:500 14px Inter,sans-serif;color:var(--slate);letter-spacing:0}
+.plan.hot .price small{color:#a8acb6}
+.plan .btn{width:100%}
+.plan.hot .btn{background:#fff;color:var(--ink);border-color:#fff}
+.plan ul{margin:0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:10px;font-size:14px}
+.plan.hot ul{border-color:#333847}
+.plan li{display:flex;gap:10px;align-items:center}
+.plan li::before{content:"";width:16px;height:16px;border-radius:50%;flex:none;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' stroke='white' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.plan.hot li::before{background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' stroke='%23181d27' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")}
+.plan li.no{color:#b6b9c0}.plan li.no::before{background:var(--line)}
+.pop{position:absolute;top:-13px;left:50%;transform:translateX(-50%);padding:4px 12px;border-radius:99px;background:var(--ink);border:1px solid #fff;color:#fff;font-size:12px;font-weight:600;white-space:nowrap}
+.fine{text-align:center;font-size:13px;margin-top:24px}
+/* faq */
+.faq{max-width:760px;margin:0 auto;padding:6px 22px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border:0}
+.faq summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-weight:400;color:var(--slate)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding-bottom:18px;color:var(--slate);max-width:38em}
+/* closing */
+.end{position:relative;overflow:hidden;background:var(--ink);color:#fff;text-align:center;padding:clamp(72px,10vw,130px) clamp(16px,5vw,72px);background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:48px 48px}
+.end h2 em{color:#8b8f99}
+.end p{color:#a8acb6;margin:18px auto 0;max-width:32em}
+.end .lab{background:#2a2f3b}
+.end .ctas{justify-content:center}
+.end .btn{background:#fff;color:var(--ink);border-color:#fff}
+.end .btn.ol{background:transparent;color:#fff;border-color:#3a3f4c}
+.pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:36px}
+.pills span{padding:10px 16px;border-radius:12px;border:1px solid #333847;background:#1f2430;font-size:13px;color:#a8acb6}
+.pills b{display:block;font:700 20px var(--fd);color:#fff}
+.flt{position:absolute;width:210px;padding:14px;border-radius:14px;background:#fff;color:var(--ink);font-size:12.5px;text-align:left;box-shadow:0 20px 40px #0006}
+.flt small{display:block;color:var(--slate);margin-top:8px}
+.site{background:var(--ink);color:#fff;padding:0 clamp(16px,5vw,72px) 28px}
+.foot{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));gap:28px;padding-top:44px;border-top:1px solid #2a2f3b}
+.foot h4{margin:0 0 12px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8b8f99;font-weight:600}
+.foot a{display:block;text-decoration:none;color:#d4d6db;padding:4px 0;font-size:14px}
+.soc{display:flex;gap:8px;margin-top:18px}
+.soc span{width:34px;height:34px;border-radius:50%;border:1px solid #333847;display:grid;place-items:center;font-size:12px;font-weight:600}
+.legal{margin-top:40px;padding-top:20px;border-top:1px solid #2a2f3b;font-size:13px;color:#8b8f99;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px}
+@media(max-width:1000px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}.s2,.s3{grid-column:span 1}.dash .wide{grid-column:1/-1}.flt{display:none}.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{grid-template-columns:repeat(4,minmax(0,1fr))}.foot>div:first-child{grid-column:1/-1}}
+@media(max-width:800px){.nav nav{display:none}.nav .btns{margin-left:auto}.hero,.hero2{grid-template-columns:minmax(0,1fr)}.steps,.plans{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(3){border-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}.fb{display:none}.chap button span{display:none}.chap button{min-height:28px}}
+@media(max-width:600px){.dash,.posts{grid-template-columns:minmax(0,1fr)}.dash .wide{grid-column:auto}.stage{aspect-ratio:4/5}.stage1{min-height:480px}.phone{transform:rotate(-3deg) scale(.9);margin-bottom:-110px}.chip{display:none}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.nav .btn.ln{display:none}.donut{grid-template-columns:120px minmax(0,1fr)}.donut svg{width:120px;height:120px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="navi">
+ <a class="logo" href="#top" aria-label="Tideline home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="7" width="20" height="20" rx="5" fill="none" stroke="#181d27" stroke-width="2.4"/><rect x="10" y="2" width="20" height="20" rx="5" fill="#181d27"/><path d="M14 13c2-2.5 4-2.5 6 0s4 2.5 6 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Tideline</a>
+ <nav><a href="#features">Features</a><a href="#demo">Demo</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+ <div class="btns"><a class="btn ln" href="#pricing">Login</a><a class="btn dk" href="#pricing">Sign up</a></div>
+</div></header>
+
+<div class="frame" id="top">
+<section class="hero">
+ <div>
+  <h1>Turn one idea into <span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span> a week of posts <em>on <span class="tick" aria-label="every network"><ul aria-hidden="true"><li>Instagram</li><li>LinkedIn</li><li>TikTok</li><li>Threads</li><li>YouTube</li><li>Telegram</li><li>Instagram</li></ul></span></em></h1>
+  <p class="lead">Drop in a rough thought. Tideline writes a native version for every network, picks the best time and schedules it all in one calendar.</p>
+  <div class="ctas"><a class="btn dk" href="#pricing">Start free trial <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><span class="or">or</span><a class="btn" href="#demo">Watch the demo</a></div>
+  <div class="stats">
+   <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><strong>20+</strong><span>Networks supported</span></div>
+   <div><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h3"/></svg><strong>3</strong><span>Drafts per idea</span></div>
+   <div><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><strong>1</strong><span>Calendar for all</span></div>
+  </div>
+ </div>
+ <div class="stage1">
+  <div class="chip" style="left:6%;top:12%"><span class="mut">This week</span><b>5 posts</b></div>
+  <div class="chip" style="right:6%;top:40%;animation-delay:-3s"><span class="mut">Best slot</span><b>Thu 9:30</b></div>
+  <div class="phone" aria-label="Phone showing Tideline planning a week of posts">
+   <div class="scr">
+    <div class="isl"></div>
+    <div class="sbar"><span>9:41</span><span>●●● ▮</span></div>
+    <h4>What should we post this week?</h4>
+    <p class="upd">Northside Coffee · Mar 9</p>
+    <div class="orb" id="orb"></div>
+    <div class="ph" id="ph">
+     <div class="bub" data-at="1">Plan 5 posts for our cold brew launch</div>
+     <div class="row" data-at="4"><span class="net">IG</span><b>Mon</b><span>Teaser: something cold is coming</span></div>
+     <div class="row" data-at="5"><span class="net">TT</span><b>Tue</b><span>18-hour steep in 15 seconds</span></div>
+     <div class="row" data-at="6"><span class="net">in</span><b>Wed</b><span>Why we rebuilt our recipe</span></div>
+     <div class="row" data-at="7"><span class="net">@</span><b>Thu</b><span>Cold brew is back, all cafés</span></div>
+     <div class="row" data-at="8"><span class="net">TG</span><b>Sat</b><span>Weekend offer for subscribers</span></div>
+     <div class="done" data-at="10">5 posts scheduled</div>
+    </div>
+    <div class="ask">Ask me anything…<i></i></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="mq" aria-label="Supported networks"><div class="tr" id="mq"></div></div>
+
+<section class="band" style="padding-block:44px">
+ <div class="facts"><div><strong>20+</strong><span>Networks</span></div><div><strong>Unlimited</strong><span>Posts on every plan</span></div><div><strong>14 days</strong><span>Free trial</span></div><div><strong>0</strong><span>Copy and paste</span></div></div>
+</section>
+
+<section class="band" id="features">
+ <div class="sh"><span class="lab">Features</span><h2>Everything you need to <em>own every feed</em></h2><p class="mut">One app replaces the scheduler, the writing tool and the analytics spreadsheet, so you post every day without burning out.</p></div>
+ <div class="dash" id="dash">
+  <div class="dc card s3 wide"><h3>Reach over time</h3><p>Weekly reach by format across all connected channels.</p>
+   <div class="lg"><span style="--c:#181d27">Video</span><span style="--c:#717680">Carousel</span><span style="--c:#c9cbd0">Single image</span></div>
+   <div class="fig"><svg id="area" viewBox="0 0 400 190" preserveAspectRatio="none" aria-label="Stacked area chart of weekly reach, growing over eight weeks"></svg></div></div>
+  <div class="dc card s3 wide"><h3>Publishing funnel</h3><p>From idea to live post this month.</p>
+   <div class="funnel" id="funnel"></div></div>
+  <div class="dc card s2"><h3>Audience by channel</h3><p>Where your followers are.</p>
+   <div class="donut"><svg viewBox="0 0 150 150" id="donut" aria-hidden="true"></svg><div class="dl" id="dl"></div></div></div>
+  <div class="dc card s2"><h3>Automation</h3><p>Work Tideline did for you this month.</p>
+   <div class="prog" id="prog"></div></div>
+  <div class="dc card s2"><h3>Best time to post</h3><p>Darker means more of your audience online.</p>
+   <div class="heat" id="heat"></div><div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div></div>
+ </div>
+</section>
+
+<section class="band" id="demo">
+ <div class="sh"><span class="lab">See it in action</span><h2>From rough idea to scheduled post <em>watch it happen</em></h2><p class="mut">Type or paste a thought. Tideline turns it into native posts for every network, drops them into your calendar and publishes on time.</p></div>
+ <div class="trio"><div><strong>3</strong><span>Versions per idea</span></div><div><strong>20+</strong><span>Networks</span></div><div><strong>1 click</strong><span>To publish</span></div></div>
+ <div class="demo">
+  <div class="fb" style="left:-2%;top:-18px">Brand voice detected</div>
+  <div class="fb" style="right:-2%;top:-18px;animation-delay:-2s">Drafted in seconds</div>
+  <div class="fb sc" style="left:-4%;bottom:22%;animation-delay:-4s"><span class="mut">Engagement score</span><br><b>86/100</b><div class="meter"><i></i></div></div>
+  <div class="fb sc" style="right:-4%;bottom:30%;animation-delay:-5s"><span class="mut">Est. reach</span><br><b>12K to 18K</b></div>
+  <div class="win">
+   <div class="wbar"><i></i><i></i><i></i><span>app.tideline.example</span></div>
+   <div class="stage" id="stage" data-s="0" role="img" aria-label="Demo: an idea is typed, AI writes three versions, the post drops into Thursday 9:30, publishes to six channels and reach climbs">
+    <div class="side"><b>Tideline</b><span class="on">New post</span><span>Calendar</span><span>Queue</span><span>Inbox</span><span>Analytics</span></div>
+    <div class="topb"><b>New post</b><div class="seg"><span>Short</span><span class="on">Playful</span><span>Pro</span></div><span class="gbt">Schedule</span></div>
+    <div class="L comp"><div class="lbl">Your idea</div><div class="prompt"><span id="typed"></span><span class="caret"></span></div><div class="cnt"><span>Brand voice: Northside</span><span id="cc">0 / 280</span></div><div class="gen" id="gen">Generate posts</div></div>
+    <div class="L prev" id="prev"><div class="tabs" id="vt"></div><div class="pc" id="pc"><div class="pch"><i></i>northside.coffee</div><div class="art"></div><div class="pt" id="pt"></div><div class="sk"><i style="width:90%"></i><i style="width:75%"></i><i style="width:55%"></i><i style="width:80%"></i></div></div></div>
+    <div class="L cal"><div class="lbl">Calendar · March 9 to 15</div><div class="wk" id="wk"></div></div>
+    <div class="fly" id="fly">9:30 Cold brew</div>
+    <div class="L pub"><div class="lbl">Publishing “Cold brew is back”</div><div id="chs" style="display:grid;gap:.55em"></div><div class="toast" id="toast">Live on 6 channels</div></div>
+    <div class="L ana">
+     <div><div class="lbl">Reach, first 7 days</div><div style="display:flex;align-items:baseline;gap:.6em;margin-top:.4em"><span class="big" id="cnt">0</span><span class="up">+38% vs. last launch</span></div>
+      <div class="chart"><svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><defs><clipPath id="clip"><rect id="cr" x="-2" y="-5" width="0" height="110"/></clipPath></defs><g clip-path="url(#clip)"><path d="M0,96 C30,92 45,84 70,78 S120,70 140,58 S190,40 215,30 S265,14 300,6 L300,100 L0,100Z" fill="#181d27" opacity=".07"/><path d="M0,96 C30,92 45,84 70,78 S120,70 140,58 S190,40 215,30 S265,14 300,6" fill="none" stroke="#181d27" stroke-width="2.5" vector-effect="non-scaling-stroke"/></g></svg></div></div>
+     <div><div class="lbl">By channel</div><div class="hb" id="hb"></div></div>
+    </div>
+    <div class="cap" id="cap">Describe it</div>
+   </div>
+  </div>
+  <div class="ctrl"><button class="pp" id="pp" aria-label="Pause demo"><svg viewBox="0 0 16 16" id="ppi"></svg></button><div class="chap" id="chap"></div><span class="tm" id="tm">0:00 / 0:17</span></div>
+ </div>
+</section>
+
+<section class="band" id="how">
+ <div class="sh"><span class="lab">How it works</span><h2>From idea to live post <em>in three simple steps</em></h2><p class="mut">No learning curve and no setup calls. Connect your accounts and start planning.</p></div>
+ <div class="steps">
+  <div class="step card"><span class="num">01</span><h3>Drop your idea</h3><p class="mut">Type a rough thought, paste a link or record a voice note.</p><div class="mini"><div class="box"><small>Your idea</small>“Cold brew is back Thursday, all three cafés, make it fun”</div></div></div>
+  <div class="step card"><span class="num">02</span><h3>AI drafts every version</h3><p class="mut">A caption for Instagram, a hook for TikTok, a story for LinkedIn, each in your voice.</p><div class="mini"><div class="box"><small>Generating…</small><div class="bars"><i style="width:92%"></i><i style="width:70%"></i><i style="width:84%"></i></div></div></div></div>
+  <div class="step card"><span class="num">03</span><h3>Review and schedule</h3><p class="mut">Edit anything, approve, and Tideline publishes at the best time.</p><div class="mini"><div class="box"><small>Scheduled</small><span style="display:flex;gap:6px;align-items:center"><span class="net">IG</span><span class="net">TT</span><span class="net">in</span><span class="net">@</span><span style="margin-left:auto;font-weight:600">Thu 9:30</span></span></div></div></div>
+ </div>
+ <div class="ready card"><div><h3>Ready to try it yourself?</h3><p class="mut" style="font-size:14px">Connect a channel and get your first draft in under a minute.</p></div><div class="ctas" style="margin:0"><a class="btn dk" href="#pricing">Start free trial</a><a class="btn" href="#demo">Replay demo</a></div></div>
+</section>
+
+<section class="band" id="samples">
+ <div class="sh"><span class="lab">Sample output</span><h2>One idea, <em>six native posts</em></h2><p class="mut">What Tideline drafted from a single sentence for a sample coffee shop. Every version is written for its network, not copied across.</p></div>
+ <div class="hero2">
+  <div><q>Cold brew is back Thursday at all three cafés. Make it fun, mention the 18-hour steep.</q><div class="who"><i></i>The only input for everything below</div></div>
+  <div class="qs"><div><strong>6</strong><span>Posts drafted</span></div><div><strong>4</strong><span>Formats</span></div><div><strong>1</strong><span>Approval</span></div><div><strong>Thu 9:30</strong><span>Suggested slot</span></div></div>
+ </div>
+ <div class="posts" id="posts"></div>
+</section>
+
+<section class="band" id="pricing">
+ <div class="sh"><span class="lab">Pricing</span><h2>Simple, transparent <em>pricing</em></h2><p class="mut">Start free. Upgrade when you're ready to grow.</p>
+  <div class="tog" role="group" aria-label="Billing period"><button id="bm" aria-pressed="true">Monthly</button><button id="by" aria-pressed="false">Yearly <em>−20%</em></button></div></div>
+ <div class="plans" id="plans"></div>
+ <p class="fine mut">14-day free trial on paid plans · No credit card required · Cancel anytime. Tideline is a concept: prices and sample content are illustrative.</p>
+</section>
+
+<section class="band" id="faq">
+ <div class="sh"><span class="lab">FAQ</span><h2>Questions? <em>We've got answers.</em></h2><p class="mut">Everything you need to know before you connect your first channel.</p></div>
+ <div class="faq card">
+  <details open><summary>Will AI post without asking me?</summary><p>Only if you turn that on. By default AI creates drafts and a person approves them before anything is published.</p></details>
+  <details><summary>Which networks are supported?</summary><p>Instagram, Facebook, Threads, TikTok, YouTube, X, LinkedIn, Pinterest, Telegram, Bluesky, Mastodon, Reddit, Google Business Profile and more.</p></details>
+  <details><summary>Is there a limit on how many posts I can schedule?</summary><p>No. Every plan includes unlimited posts. Plans differ by connected channels, team seats and AI image credits.</p></details>
+  <details><summary>Can I manage several brands or clients?</summary><p>Yes. Business workspaces keep each client's calendar, channels, approvals and reports separate.</p></details>
+  <details><summary>Is my content private?</summary><p>Your drafts and data are never used to train public models, and you connect accounts through each network's official sign-in.</p></details>
+ </div>
+ <p class="fine mut">Still have questions? Write to hello@tideline.example</p>
+</section>
+
+<section class="end">
+ <div class="flt" style="left:4%;top:14%;transform:rotate(-8deg)">“Teaser: something cold is coming to Northside on Thursday.”<small>Instagram · Mon 9:00</small></div>
+ <div class="flt" style="right:4%;top:18%;transform:rotate(7deg)">“18 hours of steeping. 0 seconds of regret.”<small>X · Thu 9:30</small></div>
+ <div class="flt" style="left:6%;bottom:12%;transform:rotate(5deg)">“Why we rebuilt our cold brew recipe from scratch this winter.”<small>LinkedIn · Wed 10:00</small></div>
+ <div class="flt" style="right:5%;bottom:14%;transform:rotate(-6deg)">“Weekend offer for subscribers: two for one.”<small>Telegram · Sat 11:00</small></div>
+ <span class="lab">Free for 14 days</span>
+ <h2>Start planning <em>next week today</em></h2>
+ <p>Connect your channels, describe the week, and review what Tideline drafts. Your first post can be scheduled in minutes.</p>
+ <div class="ctas"><a class="btn" href="#pricing">Start free trial</a><span class="or" style="color:#8b8f99">or</span><a class="btn ol" href="#demo">Watch the demo</a></div>
+ <div class="pills"><span><b>20+</b>Networks</span><span><b>Unlimited</b>Posts</span><span><b>14 days</b>Free trial</span></div>
+</section>
+<footer class="site">
+ <div class="foot">
+  <div><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="7" width="20" height="20" rx="5" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="10" y="2" width="20" height="20" rx="5" fill="#fff"/><path d="M14 13c2-2.5 4-2.5 6 0s4 2.5 6 0" stroke="#181d27" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Tideline</a><p style="color:#8b8f99;font-size:14px;margin-top:12px;max-width:22em">Turn your ideas into a week of posts in minutes. The AI scheduler for creators, small businesses and agencies.</p><div class="soc" aria-label="Social links"><span>X</span><span>in</span><span>IG</span><span>YT</span></div></div>
+  <div><h4>Product</h4><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#demo">Demo</a></div>
+  <div><h4>Resources</h4><a href="#faq">Help center</a><a href="#samples">Sample posts</a><a href="#demo">API docs</a></div>
+  <div><h4>Company</h4><a href="#top">About</a><a href="#top">Careers</a><a href="#faq">Contact</a></div>
+  <div><h4>Legal</h4><a href="#top">Privacy</a><a href="#top">Terms</a><a href="#top">Cookies</a></div>
+ </div>
+ <div class="legal"><span>© 2026 Tideline. A design concept.</span><span>hello@tideline.example</span></div>
+</footer>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const N={ig:["Instagram","IG"],fb:["Facebook","FB"],th:["Threads","@"],tt:["TikTok","TT"],yt:["YouTube","YT"],x:["X","X"],li:["LinkedIn","in"],pi:["Pinterest","P"],tg:["Telegram","TG"],bs:["Bluesky","B"],ms:["Mastodon","M"],rd:["Reddit","R"],gb:["Google Business","G"],dc:["Discord","D"]};
+const nb=k=>`<span class="net">${N[k][1]}</span>`;
+const mi=Object.keys(N).map(k=>`<span class="it">${nb(k)}${N[k][0]}</span>`).join("");
+$("mq").innerHTML=mi+mi;
+
+/* hero phone */
+const ph=[...$("ph").children],orb=$("orb");let step=0;
+const phone=()=>{ph.forEach(e=>e.classList.toggle("hid",step<+e.dataset.at));orb.classList.toggle("go",step>=2&&step<4)};
+if(calm){step=99;phone()}else{phone();setInterval(()=>{step=(step+1)%15;phone()},800)}
+
+/* dashboard charts */
+const W=[[12,14,15,18,20,24,27,31],[8,9,11,10,13,14,16,18],[6,7,7,8,8,9,9,10]];
+const area=()=>{const s=$("area"),mx=60,n=8,X=i=>i/(n-1)*400,Y=v=>190-v/mx*180;let base=Array(n).fill(0),out="";const cs=["#181d27","#717680","#c9cbd0"];
+ const layers=W.map(r=>{const top=r.map((v,i)=>base[i]+v);const d="M"+top.map((v,i)=>`${X(i)},${Y(v)}`).join("L")+"L"+base.map((v,i)=>`${X(n-1-i)},${Y(base[n-1-i])}`).join("L")+"Z";base=top;return d});
+ for(let i=0;i<4;i++)out+=`<line x1="0" x2="400" y1="${10+i*45}" y2="${10+i*45}" stroke="#e9eaeb" vector-effect="non-scaling-stroke"/>`;
+ layers.forEach((d,i)=>out=`<path d="${d}" fill="${cs[i]}"/>`+out);s.innerHTML=out};
+area();
+const F=[["Ideas",48],["Drafted",41],["Approved",33],["Published",31]];
+$("funnel").innerHTML=F.map(([n,v])=>`<div><i data-h="${v/F[0][1]*100}">${v}</i><span>${n}</span></div>`).join("");
+const D=[["Instagram",46],["TikTok",27],["LinkedIn",15],["Other",12]],DC=["#181d27","#717680","#c9cbd0","#e9eaeb"],R=53,C=2*Math.PI*R;
+let off=0;$("donut").innerHTML=D.map(([n,v],i)=>{const c=`<circle cx="75" cy="75" r="${R}" stroke="${DC[i]}" stroke-dasharray="0 ${C}" stroke-dashoffset="${-off}" data-l="${v/100*C}"/>`;off+=v/100*C;return c}).join("");
+$("dl").innerHTML=D.map(([n,v],i)=>`<div><span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${DC[i]};margin-right:6px;border:1px solid #d7d8db"></span>${n}</span><b>${v}%</b></div>`).join("");
+const PR=[["Posts auto-scheduled",82],["Replies drafted",64],["Reposts triggered",41]];
+$("prog").innerHTML=PR.map(([n,v])=>`<div><i data-w="${v}"></i><span>${v}% · ${n}</span></div>`).join("");
+let sd=11;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+$("heat").innerHTML=Array.from({length:35},(_,i)=>{const r=Math.floor(i/7),c=i%7,v=rnd()+(r===1||r===3?.35:0)+(c===3?.25:0);return `<i class="${v>1.05?"h3":v>.7?"h2":""}"></i>`}).join("");
+const grow=()=>{document.querySelectorAll("#funnel i").forEach(e=>e.style.height=e.dataset.h+"%");document.querySelectorAll("#donut circle").forEach(e=>e.setAttribute("stroke-dasharray",`${e.dataset.l} ${C}`));document.querySelectorAll("#prog i").forEach(e=>e.style.width=e.dataset.w+"%")};
+const dio=new IntersectionObserver(e=>{if(e[0].isIntersecting){grow();dio.disconnect()}},{threshold:.2});dio.observe($("dash"));
+
+/* demo player */
+const P="Cold brew is back Thursday at all three cafés. Make it fun, mention the 18-hour steep.";
+const V=[["ig","Cold brew is back. Slow-steeped for 18 hours, poured over ice, gone by noon. All three cafés from Thursday. #coldbrew"],["x","18 hours of steeping. 0 seconds of regret. Cold brew is back at Northside on Thursday."],["li","We spent the winter perfecting an 18-hour cold brew. From Thursday it's on the menu at all three Northside cafés."]];
+$("vt").innerHTML=V.map(([k])=>`<span>${nb(k)}${N[k][0]}</span>`).join("");
+const tabs=[...$("vt").children];
+const days=[["Mon 9",["9:00 IG","18:00 TG"]],["Tue 10",["12:00 TT"]],["Wed 11",["10:00 LI","19:30 IG"]],["Thu 12",[],1],["Fri 13",["9:00 FB","17:00 TT"]],["Sat 14",["11:00 IG"]],["Sun 15",["20:00 TG"]]];
+$("wk").innerHTML=days.map(([d,ev,s])=>`<div class="dy"><b>${d}</b>${s?`<div class="slot" id="slot"><span>9:30 Cold brew</span></div>`:""}${ev.map(t=>`<div class="ev">${t}</div>`).join("")}</div>`).join("");
+const PUB=["ig","fb","th","tt","li","tg"];
+$("chs").innerHTML=PUB.map(k=>`<div class="chn">${nb(k)}<span>${N[k][0]}</span><i class="ok">✓</i></div>`).join("");
+const oks=[...document.querySelectorAll("#chs .ok")];
+const HB=[["Instagram",11.2],["TikTok",6.9],["LinkedIn",3.4],["Threads",2.1],["Telegram",1.2]];
+$("hb").innerHTML=HB.map(([n,v],i)=>`<div class="hr"><span>${n}</span><i style="opacity:${1-i*.15}"></i><b>${v}k</b></div>`).join("");
+const hbs=[...document.querySelectorAll("#hb i")];
+const CH=[["Describe it",3.5],["AI writes",3.5],["Schedule",3.5],["Publish",3],["Measure",3.5]];
+let acc=0;const ST=CH.map(c=>{const s=acc;acc+=c[1];return s});const T=acc;
+$("chap").innerHTML=CH.map(([n],i)=>`<button data-i="${i}"><span>${n}</span><i><u></u></i></button>`).join("");
+const cb=[...$("chap").children],fills=cb.map(b=>b.querySelector("u"));
+const stage=$("stage"),fly=$("fly"),slot=$("slot"),pc=$("pc"),cr=$("cr");
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=p=>p<.5?2*p*p:1-((-2*p+2)**2)/2;
+const fmtT=s=>`0:${String(Math.floor(s)).padStart(2,"0")}`;
+const rel=el=>{const a=el.getBoundingClientRect(),b=stage.getBoundingClientRect();return{x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height}};
+let lastV=-1;
+const render=t=>{
+ let s=0;while(s<4&&t>=ST[s+1])s++;
+ stage.dataset.s=s;
+ const typed=s>0?P:P.slice(0,Math.max(0,Math.floor((t-.3)*30)));
+ $("typed").textContent=typed;$("cc").textContent=typed.length+" / 280";
+ $("gen").classList.toggle("on",t>3&&t<3.5);
+ $("prev").classList.toggle("full",t>=ST[1]);
+ const v=s===1?Math.min(2,Math.floor((t-ST[1])/1.15)):0;
+ if(v!==lastV){tabs.forEach((e,i)=>e.classList.toggle("on",i===v));$("pt").textContent=V[v][1];lastV=v}
+ const p=ease(cl((t-ST[2]-.7)/1.5));
+ if(s===2&&p<1){const a=rel(pc),b=rel(slot),x=a.x+a.w*.2+(b.x-a.x-a.w*.2)*p,y=a.y+a.h*.35+(b.y-a.y-a.h*.35)*p,sc=1.7+(1-1.7)*p;fly.style.width=b.w+"px";fly.style.transform=`translate(${x}px,${y}px) scale(${sc})`;fly.style.opacity=t>ST[2]+.3?1:0}else fly.style.opacity=0;
+ slot.classList.toggle("done",s>3||(s>=2&&p>=1));
+ const n=s<3?0:cl(Math.floor((t-ST[3]-.3)/.33)+1,0,6);
+ oks.forEach((o,i)=>o.classList.toggle("on",i<n));
+ $("toast").classList.toggle("on",s===3&&n>=6);
+ const k=s<4?0:ease(cl((t-ST[4]-.2)/2.2));
+ $("cnt").textContent=(24.8*k).toFixed(1)+"k";
+ cr.setAttribute("width",304*k);
+ hbs.forEach((h,i)=>h.style.width=(HB[i][1]/HB[0][1]*100*k)+"%");
+ $("cap").textContent=CH[s][0];
+ fills.forEach((f,i)=>f.style.width=cl((t-ST[i])/CH[i][1])*100+"%");
+ cb.forEach((b,i)=>b.classList.toggle("on",i===s));
+ $("tm").textContent=`${fmtT(t)} / ${fmtT(T)}`;
+};
+let t=calm?ST[4]+3:0,playing=!calm,seen=false,prev=0;
+const pp=$("pp"),ppi=$("ppi");
+const setPlay=v=>{playing=v;pp.setAttribute("aria-label",v?"Pause demo":"Play demo");ppi.innerHTML=v?'<rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/>':'<path d="M4 2.5v11l9.5-5.5z"/>'};
+setPlay(playing);
+pp.addEventListener("click",()=>setPlay(!playing));
+cb.forEach((b,i)=>b.addEventListener("click",()=>{t=ST[i]+.01;render(t);setPlay(true)}));
+const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting},{threshold:.25});io.observe(stage);
+const loop=ts=>{const dt=prev?Math.min(.1,(ts-prev)/1000):0;prev=ts;if(playing&&seen){t+=dt;if(t>=T)t=0;render(t)}requestAnimationFrame(loop)};
+render(t);requestAnimationFrame(loop);
+const ro=new ResizeObserver(()=>render(t));ro.observe(stage);
+
+/* sample posts */
+const SP=[["ig","Instagram","Mon 9:00","Something cold is coming to Northside. Thursday. All three cafés. Guess what it is."],["tt","TikTok","Tue 12:00","POV: you wait 18 hours for one sip. Timelapse of our cold brew steep, sped up to 15 seconds."],["li","LinkedIn","Wed 10:00","This winter our baristas rebuilt our cold brew from scratch. Here's what 40 test batches taught us about patience."],["th","Threads","Thu 9:30","Cold brew is back. 18 hours of steeping, zero shortcuts. See you at the counter."],["x","X","Thu 9:30","18 hours of steeping. 0 seconds of regret. Cold brew is back at Northside."],["tg","Telegram","Sat 11:00","Subscribers only: two cold brews for the price of one this weekend. Show this message at the till."]];
+$("posts").innerHTML=SP.map(([k,n,w,txt])=>`<article class="sp card"><header>${nb(k)}<div><b>Northside Coffee</b><small>${n}</small></div></header><p>${txt}</p><footer><span>Scheduled</span><b>${w}</b></footer></article>`).join("");
+
+/* pricing */
+const PL=[["Starter","Free",0,"For trying Tideline and planning your first posts.",[["3 channels",1],["20 AI drafts a month",1],["Visual calendar",1],["1 brand voice",1],["Team approvals",0],["Analytics",0]],0],["Pro","Pro",19,"For creators and owners who post every day.",[["15 channels",1],["Unlimited AI drafts",1],["Best-time suggestions",1],["Analytics and reports",1],["Auto-actions",1],["Priority support",1]],1],["Business","Business",49,"For teams and agencies running many brands.",[["Everything in Pro",1],["Up to 10 team members",1],["Client workspaces",1],["Approval links",1],["API and MCP access",1],["Dedicated manager",1]],0]];
+let yr=false;
+const drawP=()=>{$("plans").innerHTML=PL.map(([tier,nm,p,d,f,h])=>`<div class="plan card${h?" hot":""}">${h?'<span class="pop">Most popular</span>':""}<span class="tier">${tier}</span><div class="price">${p?"$"+(yr?Math.round(p*.8):p):"Free"}${p?`<small> /mo${yr?", yearly":""}</small>`:""}</div><p class="mut" style="font-size:14px">${d}</p><a class="btn${h?"":" "}" href="#top">${p?"Start 14-day free trial":"Get started free"}</a><ul>${f.map(([x,on])=>`<li class="${on?"":"no"}">${x}</li>`).join("")}</ul></div>`).join("")};
+const bm=$("bm"),by=$("by");
+const setY=v=>{yr=v;bm.setAttribute("aria-pressed",!v);by.setAttribute("aria-pressed",v);drawP()};
+bm.addEventListener("click",()=>setY(false));by.addEventListener("click",()=>setY(true));
+drawP();
+}
+</script>
+</body>
+</html>

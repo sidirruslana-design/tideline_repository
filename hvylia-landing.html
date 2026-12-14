@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="uk" data-style="tech">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Хвиля: п'ять стилів</title>
+<meta name="claude:search" content="Концепт лендингу сервісу для планування постів у соцмережах з AI-асистентом, календарем, публікацією в багато мереж і аналітикою. Внизу перемикач між п'ятьма стилями оформлення: темний tech, bento-сітка, брутальний, преміальний мінімалізм і скло. Схоже на лендинги Buffer, Postiz чи Later.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Geologica:wght@400;600;800&family=Manrope:wght@400;600;800&family=Onest:wght@400;600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a product landing, confident and friendly, in Ukrainian
+   IDEA the product's own screen: one post travelling from the AI composer to the calendar to every network
+   PICTURE a wide app window under the headline: composer, week calendar, channels with live "published" ticks
+   COLOUR five committed palettes, one per style, switched from a bar at the bottom
+   TYPE Geologica / Onest / Unbounded / Cormorant Garamond / Manrope, each with Manrope or system fallback
+   LAYOUT headline row on top, app window full width beneath; bands below; phones stack title, window, buttons */
+:root{color-scheme:dark;--bg:#07080c;--ink:#e9edf4;--muted:#8d96a8;--card:#0e1118;--card2:#131824;--line:#222938;--acc:#b6ff3b;--acc2:#3fe0ff;--accInk:#07080c;--r:12px;--bw:1px;--sh:0 0 0 transparent;--fd:"Geologica",system-ui,sans-serif;--fb:"Geologica",system-ui,sans-serif;--hw:800;--pad:clamp(48px,7vw,104px);--t1:var(--card);--t2:var(--card);--t3:var(--card);--t4:var(--card);--tInk:var(--ink)}
+html[data-style=tech]{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;background-color:var(--bg)}
+html[data-style=bento]{color-scheme:light dark;--bg:light-dark(#efeee9,#121211);--ink:light-dark(#141413,#f1f0ea);--muted:light-dark(#62615c,#a8a69e);--card:light-dark(#ffffff,#1d1d1b);--card2:light-dark(#f6f5f1,#252523);--line:light-dark(#dcdad2,#33322f);--acc:#ff5a2c;--acc2:#4a6bff;--accInk:#fff;--r:26px;--fd:"Onest",system-ui,sans-serif;--fb:"Onest",system-ui,sans-serif;--t1:#ff5a2c;--t2:light-dark(#d7f25a,#c3df3f);--t3:light-dark(#b9cbff,#9fb4ff);--t4:light-dark(#ffd6c8,#ffc2ad);--tInk:#141413}
+html[data-style=brutal]{color-scheme:light;--bg:#ffe94a;--ink:#0a0a0a;--muted:#2e2e2e;--card:#ffffff;--card2:#fff8c8;--line:#0a0a0a;--acc:#ff3d81;--acc2:#2453ff;--accInk:#0a0a0a;--r:0px;--bw:3px;--sh:6px 6px 0 #0a0a0a;--fd:"Unbounded",system-ui,sans-serif;--fb:"Manrope",system-ui,sans-serif;--t1:#ff3d81;--t2:#2453ff;--t3:#ffffff;--t4:#00d49a;--tInk:#0a0a0a}
+html[data-style=minimal]{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#151515,#efefef);--muted:light-dark(#6c6c6c,#9b9b9b);--card:light-dark(#ffffff,#111111);--card2:light-dark(#f7f7f7,#1a1a1a);--line:light-dark(#e4e4e4,#2a2a2a);--acc:light-dark(#151515,#efefef);--acc2:#2b3bd6;--accInk:light-dark(#ffffff,#111111);--r:4px;--fd:"Cormorant Garamond",Georgia,serif;--fb:"Manrope",system-ui,sans-serif;--hw:600;--pad:clamp(64px,10vw,150px)}
+html[data-style=glass]{color-scheme:dark;--bg:#0a1424;--ink:#f2f6ff;--muted:#a9b6cf;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.05);--line:rgba(255,255,255,.16);--acc:#ffffff;--acc2:#5fe3d0;--accInk:#0a1424;--r:22px;--sh:0 10px 40px rgba(0,0,0,.25);--fd:"Manrope",system-ui,sans-serif;--fb:"Manrope",system-ui,sans-serif}
+html[data-style=glass] body::before{content:"";position:fixed;inset:-10%;z-index:-1;background:radial-gradient(40% 35% at 15% 20%,#1f8f9e 0,transparent 70%),radial-gradient(35% 30% at 85% 15%,#ff7a59 0,transparent 70%),radial-gradient(45% 40% at 70% 85%,#2f5bff 0,transparent 70%),var(--bg)}
+:root[data-theme=light] html[data-style=bento],html[data-style=bento][data-theme=light],html[data-style=minimal][data-theme=light]{color-scheme:light}
+html[data-style=bento][data-theme=dark],html[data-style=minimal][data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip;padding-bottom:96px;transition:color .3s}
+html:not([data-style=tech]){background:var(--bg)}
+html[data-style=glass]{background:var(--bg)}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fd);font-weight:var(--hw);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,76px)}
+h2{font-size:clamp(30px,4vw,50px)}
+h3{font-size:20px;letter-spacing:-.01em;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:var(--pad);padding-inline:max(5vw,16px)}
+.muted{color:var(--muted)}
+.box{background:var(--card);border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+html[data-style=glass] .box,html[data-style=glass] .nav{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:calc(var(--r) * .8 + 4px);font:600 16px var(--fb);text-decoration:none;border:var(--bw) solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--sh);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.sw button:focus-visible,summary:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+.btn.pri{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+html[data-style=brutal] .btn.pri{border-color:var(--line)}
+html[data-style=tech] .btn.pri{box-shadow:0 0 28px color-mix(in srgb,var(--acc) 45%,transparent)}
+html[data-style=minimal] .btn{border-radius:999px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:14px max(5vw,16px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:var(--bw) solid var(--line)}
+html[data-style=glass] .nav{background:rgba(10,20,36,.4)}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px var(--fd);text-decoration:none;letter-spacing:-.02em}
+.logo svg{width:34px;height:34px}
+.nav nav{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.nav nav a{text-decoration:none;color:var(--muted);font-weight:600}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{min-height:42px;padding:0 16px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);max-width:36em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.note{font-size:14px;margin-top:14px}
+html[data-style=minimal] .hero{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+html[data-style=minimal] .ctas{justify-content:center}
+html[data-style=brutal] h1{text-transform:uppercase;font-size:clamp(34px,5.4vw,70px)}
+html[data-style=tech] h1 span,html[data-style=glass] h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-style=bento] h1 span{color:var(--acc)}
+html[data-style=brutal] h1 span{background:var(--acc);padding:0 .15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+html[data-style=minimal] h1 span{font-style:italic}
+/* app window */
+.app{margin-top:clamp(32px,5vw,56px);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:var(--bw) solid var(--line);font-size:14px;color:var(--muted)}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--line);display:block}
+.bar b{margin-left:10px;font-weight:600}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,.95fr)}
+.pane{padding:18px;border-right:var(--bw) solid var(--line);display:flex;flex-direction:column;gap:12px}
+.pane:last-child{border-right:0}
+.ph{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:15px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--acc2) 18%,transparent);color:var(--ink);font-weight:600;white-space:nowrap}
+.ask{font-size:14px;padding:10px 12px;border-radius:calc(var(--r)*.6);background:var(--card2);border:1px solid var(--line)}
+.post{border-radius:calc(var(--r)*.6);border:1px solid var(--line);overflow:hidden;background:var(--card)}
+.post .img{height:96px;background:radial-gradient(circle at 70% 60%,#f6d7a8 0 10%,transparent 11%),radial-gradient(ellipse 26% 34% at 38% 58%,#6b3a1e 0 60%,#4a2412 61% 70%,transparent 71%),radial-gradient(ellipse 22% 30% at 62% 46%,#7a4423 0 60%,#4a2412 61% 70%,transparent 71%),linear-gradient(135deg,#e9b27a,#c4743f)}
+.post p{font-size:14px;padding:10px 12px 4px}
+.post small{display:block;padding:0 12px 10px;color:var(--acc2);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.net{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font:800 11px var(--fb);color:#fff;flex:none}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;flex:1}
+.day{border:1px solid var(--line);border-radius:calc(var(--r)*.5);padding:6px;display:flex;flex-direction:column;gap:5px;min-height:170px;background:var(--card2)}
+.day.now{border-color:var(--acc2);box-shadow:inset 0 0 0 1px var(--acc2)}
+.day b{font-size:13px;color:var(--muted);font-weight:600}
+.ev{font-size:12px;line-height:1.25;padding:4px 5px;border-radius:6px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch{display:flex;align-items:center;gap:10px;font-size:14px}
+.ch .nm{flex:1}
+.ok{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;border:1.5px solid var(--line);color:transparent;transition:.3s}
+.ok.on{background:var(--acc2);border-color:var(--acc2);color:var(--accInk)}
+html[data-style=tech] .ok.on,html[data-style=glass] .ok.on{color:#07080c}
+.stat{margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.stat strong{font:800 28px var(--fd);white-space:nowrap}
+.stat em{font-style:normal;color:var(--acc2);font-weight:700;margin-left:6px;white-space:nowrap}
+.spark{width:100%;height:44px;display:block;margin-top:6px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.step{padding:22px;display:flex;flex-direction:column;gap:10px}
+.step .ic{width:46px;height:46px;border-radius:calc(var(--r)*.7);display:grid;place-items:center;background:color-mix(in srgb,var(--acc2) 18%,transparent)}
+.step .ic svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+html[data-style=minimal] .head{grid-template-columns:minmax(0,1fr);text-align:center;max-width:760px;margin:0 auto}
+/* bento */
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:36px}
+.tile{padding:24px;display:flex;flex-direction:column;gap:10px;color:var(--ink)}
+.tile.w3{grid-column:span 3}.tile.w2{grid-column:span 2}.tile.w4{grid-column:span 4}
+html[data-style=bento] .tile,html[data-style=brutal] .tile{color:var(--tInk)}
+html[data-style=bento] .tile.c1,html[data-style=brutal] .tile.c1{background:var(--t1)}
+html[data-style=bento] .tile.c2,html[data-style=brutal] .tile.c2{background:var(--t2)}
+html[data-style=bento] .tile.c3,html[data-style=brutal] .tile.c3{background:var(--t3)}
+html[data-style=bento] .tile.c4,html[data-style=brutal] .tile.c4{background:var(--t4)}
+html[data-style=bento] .tile.c1{color:#fff}
+html[data-style=brutal] .tile.c2{color:#fff}
+html[data-style=bento] .tile .muted,html[data-style=brutal] .tile .muted{color:inherit;opacity:.8}
+.tile .viz{margin-top:auto;padding-top:10px}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.row i{display:block;height:12px;border-radius:99px;background:currentColor;opacity:.85}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.bubble{font-size:14px;padding:10px 12px;border-radius:calc(var(--r)*.6);background:color-mix(in srgb,currentColor 10%,transparent);max-width:30em}
+.bubble.me{margin-left:auto}
+.av{display:flex}
+.av span{width:34px;height:34px;border-radius:50%;border:2px solid var(--card);margin-right:-8px;display:grid;place-items:center;font:700 12px var(--fb);color:#fff}
+/* networks */
+.nets{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.nets li{list-style:none;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;font-weight:600}
+.nets{padding:0}
+html[data-style=minimal] .nets{justify-content:center}
+/* pricing */
+.toggle{display:inline-flex;padding:4px;gap:4px;margin-top:20px}
+.toggle button{min-height:40px;padding:0 16px;border:0;border-radius:calc(var(--r)*.6);background:transparent;color:var(--ink);font:600 15px var(--fb);cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px;align-items:stretch}
+.plan{padding:26px;display:flex;flex-direction:column;gap:14px}
+.plan.hot{outline:2px solid var(--acc2);outline-offset:-2px}
+html[data-style=brutal] .plan.hot{background:var(--acc);outline:0}
+.price{font:800 clamp(34px,4vw,46px) var(--fd);white-space:nowrap}
+.price small{font:500 16px var(--fb);color:var(--muted)}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.plan li::before{content:"✓";color:var(--acc2);font-weight:800;margin-right:8px}
+html[data-style=brutal] .plan li::before{color:var(--ink)}
+.plan .btn{margin-top:auto}
+/* faq */
+.faq{display:grid;gap:12px;max-width:860px;margin:32px auto 0}
+.faq details{padding:0 20px}
+.faq summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--acc2)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:18px;color:var(--muted)}
+/* cta, footer */
+.cta{padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:24px;align-items:center}
+html[data-style=bento] .cta,html[data-style=brutal] .cta{background:var(--acc2);color:#fff}
+html[data-style=bento] .cta .muted,html[data-style=brutal] .cta .muted{color:#fff;opacity:.85}
+footer{border-top:var(--bw) solid var(--line);padding:40px max(5vw,16px) 24px}
+.foot{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:28px}
+.foot h4{margin:0 0 10px;font-size:15px}
+.foot a{display:block;text-decoration:none;color:var(--muted);padding:3px 0}
+.legal{margin-top:32px;font-size:13px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+/* switcher */
+.sw{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:#111;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:calc(100% - 32px);overflow-x:auto;border:1px solid rgba(255,255,255,.15)}
+.sw span{font-size:13px;padding:0 8px 0 10px;color:#aaa;white-space:nowrap}
+.sw button{min-height:40px;padding:0 15px;border-radius:999px;border:0;background:transparent;color:#fff;font:600 14px system-ui,sans-serif;cursor:pointer;white-space:nowrap;flex:none}
+.sw button[aria-pressed=true]{background:#fff;color:#111}
+@media(max-width:960px){.panes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pane.cal{grid-column:1/-1;order:3;border-right:0;border-top:var(--bw) solid var(--line)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.w2,.tile.w3{grid-column:span 1}.tile.w4{grid-column:1/-1}.foot{grid-template-columns:repeat(3,minmax(0,1fr))}.foot>div:first-child{grid-column:1/-1}}
+@media(max-width:720px){.hero,.head{grid-template-columns:minmax(0,1fr)}.plans{grid-template-columns:minmax(0,1fr)}.cta{grid-template-columns:minmax(0,1fr)}.nav nav{display:none}}
+@media(max-width:600px){.panes{grid-template-columns:minmax(0,1fr)}.pane{border-right:0;border-bottom:var(--bw) solid var(--line)}.day{min-height:96px;padding:4px}.ev{font-size:0;height:8px;padding:0}.steps,.grid{grid-template-columns:minmax(0,1fr)}.tile.w4{grid-column:auto}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}.nav .btn.ghost{display:none}.sw span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Хвиля, на початок"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--acc)"/><path d="M7 24c4-7 8-7 11 0s8 7 11 0 5-5 5-5" stroke="var(--accInk)" stroke-width="4" fill="none" stroke-linecap="round"/></svg>Хвиля</a>
+  <nav><a href="#how">Як працює</a><a href="#features">Можливості</a><a href="#pricing">Ціни</a><a href="#faq">Питання</a></nav>
+  <a class="btn ghost" href="#pricing">Увійти</a>
+  <a class="btn pri" href="#pricing">Спробувати</a>
+</header>
+
+<main id="top">
+<section class="band">
+ <div class="wrap">
+  <div class="hero">
+   <h1>Один пост. <span>Усі соцмережі.</span> Без рутини.</h1>
+   <div>
+    <p class="lead muted">Опишіть ідею кількома словами. AI напише текст і створить картинку, календар підбере час, а Хвиля опублікує в Telegram, Instagram, TikTok і ще 15 мережах. Ви лише погоджуєте.</p>
+    <div class="ctas"><a class="btn pri" href="#pricing">Почати безкоштовно</a><a class="btn" href="#how">Як це працює</a></div>
+    <p class="note muted">14 днів безкоштовно, без картки.</p>
+   </div>
+  </div>
+
+  <div class="app box" aria-label="Приклад інтерфейсу Хвилі">
+   <div class="bar"><i></i><i></i><i></i><b>Кав'ярня «Зерно» · грудень</b></div>
+   <div class="panes">
+    <div class="pane">
+     <div class="ph">AI-асистент <span class="tag">чернетка</span></div>
+     <div class="ask">Анонс знижки −20% на зерна до неділі, дружній тон, коротко</div>
+     <div class="post"><div class="img" role="img" aria-label="Згенероване зображення: кавові зерна"></div>
+      <p>П'ятниця пахне свіжообсмаженою кавою. До неділі всі зерна −20%, обирайте свій смак на сайті.</p>
+      <small>#кава #обсмажка #київ</small></div>
+     <div class="chips" id="pick"></div>
+    </div>
+    <div class="pane cal">
+     <div class="ph">Календар <span class="muted" style="font-weight:600;font-size:14px">8–14 грудня</span></div>
+     <div class="week" id="week"></div>
+    </div>
+    <div class="pane">
+     <div class="ph">Публікація</div>
+     <div id="pub" style="display:grid;gap:10px"></div>
+     <div class="stat"><span class="muted" style="font-size:14px">Охоплення за тиждень</span><br><strong>18,4 тис.</strong><em>+12%</em>
+      <svg class="spark" viewBox="0 0 120 40" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,34 15,30 30,32 45,24 60,26 75,18 90,20 105,10 120,6" fill="none" stroke="var(--acc2)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="how">
+ <div class="wrap">
+  <div class="head"><h2>Від ідеї до охоплення за чотири кроки</h2><p class="muted">Ніяких десяти вкладок і копіювання тексту між застосунками. Усе відбувається в одному вікні.</p></div>
+  <div class="steps">
+   <div class="step box"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 19l-5-3-5 3 1.4-6.2L4 9l5.8-.7z"/></svg></div><h3>AI пише</h3><p class="muted">Текст, хештеги й зображення під кожну мережу: довгий допис для Facebook, короткий для X, підпис для Instagram.</p></div>
+   <div class="step box"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Календар</h3><p class="muted">Перетягуйте пости між днями. Хвиля підкаже, коли ваша аудиторія найактивніша.</p></div>
+   <div class="step box"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6"/><circle cx="20" cy="12" r="1"/></svg></div><h3>Публікація всюди</h3><p class="muted">Один клік, і пост виходить у всіх обраних каналах точно за розкладом.</p></div>
+   <div class="step box"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Аналітика</h3><p class="muted">Охоплення, реакції й переходи по кожному посту та мережі в одному звіті.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="features">
+ <div class="wrap">
+  <div class="head"><h2>Усе для соцмереж в одному місці</h2><p class="muted">Для блогерів, малого бізнесу та агенцій, які ведуть десятки клієнтів.</p></div>
+  <div class="grid">
+   <div class="tile box w4 c1"><h3>AI-асистент, який знає ваш бренд</h3><p class="muted">Завантажте кілька старих постів, і він писатиме вашим голосом.</p>
+    <div class="viz" style="display:grid;gap:8px"><div class="bubble me">Зроби 5 постів на тиждень про новий сезонний десерт</div><div class="bubble">Готово: 5 чернеток у календарі на пн, ср, пт, сб і нд. Перевірите?</div></div></div>
+   <div class="tile box w2 c2"><h3>Редактор зображень</h3><p class="muted">Шаблони, ваші кольори й шрифти, генерація картинок з опису.</p></div>
+   <div class="tile box w2 c3"><h3>Команда і погодження</h3><p class="muted">Автор пише, менеджер погоджує, клієнт бачить лише свій календар.</p>
+    <div class="viz av"><span style="background:#ff5a2c">ОК</span><span style="background:#4a6bff">ІМ</span><span style="background:#13a37a">ДП</span><span style="background:#8a5cf0">+4</span></div></div>
+   <div class="tile box w2 c4"><h3>Автодії</h3><p class="muted">Набрав пост 100 лайків? Хвиля сама поділиться ним у сторіз і закріпить.</p></div>
+   <div class="tile box w2"><h3>Повтори й черги</h3><p class="muted">Найкращі пости повертаються в стрічку раз на місяць, без дублів.</p></div>
+   <div class="tile box w3"><h3>Аналітика по мережах</h3><p class="muted">Охоплення за листопад, тис. переглядів</p>
+    <div class="viz rows" id="bars"></div></div>
+   <div class="tile box w3"><h3>API та інтеграції</h3><p class="muted">Підключайте n8n, Make, Zapier або AI-агентів через API. Хвиля стане частиною ваших процесів.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="networks">
+ <div class="wrap">
+  <div class="head"><h2>18 мереж в одному календарі</h2><p class="muted">Кожен підключений акаунт або сторінка рахується як один канал.</p></div>
+  <ul class="nets" id="nets"></ul>
+ </div>
+</section>
+
+<section class="band" id="pricing">
+ <div class="wrap">
+  <div class="head"><h2>Прості ціни, без ліміту на пости</h2><div><p class="muted">Платите лише за кількість каналів. Будь-який тариф можна змінити в один клік.</p>
+   <div class="toggle box" role="group" aria-label="Період оплати"><button id="mo" aria-pressed="true">Щомісяця</button><button id="yr" aria-pressed="false">Щороку, −20%</button></div></div></div>
+  <div class="plans" id="plans"></div>
+  <p class="note muted">Назва «Хвиля», ціни, цифри й кав'ярня «Зерно» тут вигадані для концепту.</p>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap">
+  <div class="head"><h2>Часті питання</h2></div>
+  <div class="faq">
+   <details class="box" open><summary>Чи потрібно щось встановлювати?</summary><p>Ні. Хвиля працює в браузері та на телефоні. Ви підключаєте акаунти соцмереж через їхній офіційний вхід, паролі ми не бачимо.</p></details>
+   <details class="box"><summary>AI публікуватиме без мого відома?</summary><p>Лише якщо ви це ввімкнете. За замовчуванням AI створює чернетки, а публікує людина після погодження.</p></details>
+   <details class="box"><summary>Які мережі підтримуються?</summary><p>Telegram, Instagram, Facebook, Threads, TikTok, YouTube, X, LinkedIn, Pinterest та інші, повний список вище.</p></details>
+   <details class="box"><summary>Можна вести кілька брендів або клієнтів?</summary><p>Так. На тарифі «Агенція» кожен клієнт має окремий простір, календар і доступи.</p></details>
+   <details class="box"><summary>Що буде після пробного періоду?</summary><p>Ви оберете тариф або акаунт перейде в режим перегляду. Пости й налаштування збережуться.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="cta box"><div><h2>Наступний тиждень постів готовий за 10 хвилин</h2><p class="muted" style="margin-top:12px">Підключіть перші канали й попросіть AI скласти план.</p></div><a class="btn pri" href="#pricing">Почати безкоштовно</a></div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="foot">
+   <div><a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--acc)"/><path d="M7 24c4-7 8-7 11 0s8 7 11 0 5-5 5-5" stroke="var(--accInk)" stroke-width="4" fill="none" stroke-linecap="round"/></svg>Хвиля</a><p class="muted" style="margin-top:12px">Планувальник соцмереж з AI для малого бізнесу та агенцій.</p></div>
+   <div><h4>Продукт</h4><a href="#features">Можливості</a><a href="#networks">Мережі</a><a href="#pricing">Ціни</a><a href="#faq">Питання</a></div>
+   <div><h4>Ресурси</h4><a href="#how">Як це працює</a><a href="#features">API</a><a href="#faq">Довідка</a></div>
+   <div><h4>Контакти</h4><p class="muted">hello@hvylia.example</p><p class="muted">Київ, Україна</p></div>
+  </div>
+  <div class="legal muted"><span>© 2026 Хвиля. Концепт.</span><span>Умови · Конфіденційність</span></div>
+ </div>
+</footer>
+
+<div class="sw" role="group" aria-label="Стиль сайту"><span>Стиль</span>
+ <button data-s="tech">Темний tech</button><button data-s="bento">Bento</button><button data-s="brutal">Брутальний</button><button data-s="minimal">Мінімалізм</button><button data-s="glass">Скло</button>
+</div>
+
+<script>
+{
+const N={tg:["Telegram","#2aa3df","TG"],ig:["Instagram","#e1306c","IG"],fb:["Facebook","#1877f2","FB"],th:["Threads","#222","@"],tt:["TikTok","#111","TT"],yt:["YouTube","#e62117","YT"],x:["X","#000","X"],li:["LinkedIn","#0a66c2","in"],pi:["Pinterest","#d61f2c","P"],bs:["Bluesky","#1185fe","B"],ms:["Mastodon","#6364ff","M"],rd:["Reddit","#ff4500","R"],gb:["Google Business","#1a73e8","G"],md:["Medium","#333","M"],dc:["Discord","#5865f2","D"],sl:["Slack","#4a154b","S"],wp:["WordPress","#21759b","W"],dt:["Dev.to","#0a0a0a","DV"]};
+const badge=k=>`<span class="net" style="background:${N[k][1]}" title="${N[k][0]}">${N[k][2]}</span>`;
+const sel=["tg","ig","fb","th","tt"];
+document.getElementById("pick").innerHTML=sel.map(badge).join("");
+document.getElementById("nets").innerHTML=Object.keys(N).map(k=>`<li class="box">${badge(k)}${N[k][0]}</li>`).join("");
+const days=[["Пн 8",[["09:30 IG","#e1306c"],["18:00 TG","#2aa3df"]]],["Вт 9",[["12:00 TT","#111"]]],["Ср 10",[["10:00 FB","#1877f2"],["19:30 IG","#e1306c"]]],["Чт 11",[["14:00 LI","#0a66c2"]]],["Пт 12",[["09:00 Усі","var(--acc2)"],["17:00 TT","#111"]],1],["Сб 13",[["11:00 IG","#e1306c"]]],["Нд 14",[["20:00 TG","#2aa3df"]]]];
+document.getElementById("week").innerHTML=days.map(([d,ev,now])=>`<div class="day${now?" now":""}"><b>${d}</b>${ev.map(([t,c])=>`<div class="ev" style="background:${c}">${t}</div>`).join("")}</div>`).join("");
+const pub=document.getElementById("pub");
+pub.innerHTML=sel.map(k=>`<div class="ch">${badge(k)}<span class="nm">${N[k][0]}</span><i class="ok">✓</i></div>`).join("");
+const oks=[...pub.querySelectorAll(".ok")];
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(calm)oks.forEach(o=>o.classList.add("on"));
+else{let i=0;const tick=()=>{if(i<oks.length){oks[i++].classList.add("on");setTimeout(tick,700)}else setTimeout(()=>{oks.forEach(o=>o.classList.remove("on"));i=0;setTimeout(tick,900)},2600)};setTimeout(tick,900)}
+const bars=[["Instagram",42.1],["Telegram",31.6],["TikTok",27.9],["Facebook",14.2],["Threads",8.7]];
+const mx=Math.max(...bars.map(b=>b[1]));
+document.getElementById("bars").innerHTML=bars.map(([n,v])=>`<div class="row"><span>${n}</span><i style="width:${v/mx*100}%"></i><b>${String(v).replace(".",",")}</b></div>`).join("");
+const plans=[["Старт","Для блогера чи невеликої справи",390,["5 каналів","1 користувач","AI-тексти без ліміту","30 AI-зображень на місяць"],0],["Команда","Для бізнесу з командою",990,["15 каналів","До 5 користувачів","Погодження постів","200 AI-зображень на місяць","Автодії та повтори"],1],["Агенція","Для агенцій і SMM-фрилансерів",2490,["60 каналів","Без ліміту користувачів","Окремі простори клієнтів","Звіти з вашим логотипом","API та вебхуки"],0]];
+let yearly=false;
+const fmt=n=>n.toLocaleString("uk-UA");
+const drawPlans=()=>{document.getElementById("plans").innerHTML=plans.map(([n,d,p,f,hot])=>`<div class="plan box${hot?" hot":""}"><div><h3>${n}</h3><p class="muted" style="font-size:15px">${d}</p></div><div class="price">${fmt(yearly?Math.round(p*.8/10)*10:p)} ₴ <small>/ міс</small></div><ul>${f.map(x=>`<li>${x}</li>`).join("")}</ul><a class="btn${hot?" pri":""}" href="#top">Спробувати 14 днів</a></div>`).join("")};
+drawPlans();
+const mo=document.getElementById("mo"),yr=document.getElementById("yr");
+const setY=v=>{yearly=v;mo.setAttribute("aria-pressed",!v);yr.setAttribute("aria-pressed",v);drawPlans()};
+mo.addEventListener("click",()=>setY(false));yr.addEventListener("click",()=>setY(true));
+const S=["tech","bento","brutal","minimal","glass"];
+const btns=[...document.querySelectorAll(".sw button")];
+const apply=s=>{if(!S.includes(s))s="tech";document.documentElement.dataset.style=s;btns.forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s));try{localStorage.setItem("hv-style",s)}catch(e){}};
+btns.forEach(b=>b.addEventListener("click",()=>{if(location.hash==="#"+b.dataset.s)apply(b.dataset.s);else location.hash=b.dataset.s}));
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(S.includes(h)){apply(h);scrollTo({top:0})}});
+let start=location.hash.slice(1);
+if(!S.includes(start)){try{start=localStorage.getItem("hv-style")}catch(e){start=null}}
+apply(start);
+}
+</script>
+</body>
+</html>
